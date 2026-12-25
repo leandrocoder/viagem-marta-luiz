@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Marta e Luiz Carlos na Europa</title>
-<meta name="claude:search" content="Apresentação ilustrada do roteiro de viagem de Marta e Luiz Carlos por Paris, Genebra, Aosta, Veneza, Ravena, Assis e Roma em março de 2027. A pessoa passa os quadros para o lado e vê cada dia da viagem, voos, o que está incluso e o que levar na mala. Tem visual de cartazes de viagem coloridos. Também serve como itinerário, álbum ou slides de viagem.">
+<title>Para Marta e Luiz Carlos</title>
+<meta name="description" content="Tem uma surpresa esperando por vocês.">
+<meta property="og:title" content="Para Marta e Luiz Carlos">
+<meta property="og:description" content="Tem uma surpresa esperando por vocês.">
+<meta name="claude:search" content="Presente surpresa em forma de apresentação ilustrada. A tela inicial mostra uma caixa de presente e um botão que abre em tela cheia; depois a pessoa passa as páginas para o lado e descobre a viagem dia a dia. Tem visual de cartazes coloridos. Também serve como cartão animado, convite ou slides.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Figtree:wght@400;600;700&display=swap">
@@ -29,10 +32,13 @@ li b{display:block}
 .dorme{font-weight:600}
 .abrir{display:block;border:0;cursor:pointer;background:var(--a);color:var(--at);font:700 21px/1.2 Figtree,"Segoe UI",sans-serif;padding:17px 30px;border-radius:99px;margin:22px 0 12px;box-shadow:0 5px 0 #0005}
 .abrir:active{transform:translateY(3px);box-shadow:0 2px 0 #0005}.abrir:focus-visible{outline:4px solid #fff;outline-offset:3px}
-.falta{font-weight:600}
-body.inicio nav{visibility:hidden}body.inicio main{height:100%}
+.conta{display:inline-block;background:var(--a);color:var(--at);font-weight:700;padding:10px 18px;border-radius:99px}
+body:not(.aberto) nav{display:none}body:not(.aberto) main{height:100%;overflow:hidden}
+body:not(.aberto) section:not(.capa),body.aberto section.capa{display:none}
+.de li{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:baseline}.de b{font-size:21px;line-height:1.25}
+#aviso{font-weight:600}#aviso:empty{display:none}
 #sair{position:absolute;right:12px;width:44px;height:44px}#sair[hidden]{display:none}
-.selo{position:absolute;z-index:2;right:7%;top:7%;width:min(44%,270px);padding:12px;background:#fff;transform:rotate(4deg);filter:drop-shadow(0 8px 0 #0003);
+.selo{position:absolute;z-index:2;right:7%;top:7%;width:min(34%,200px);padding:12px;background:#fff;transform:rotate(4deg);filter:drop-shadow(0 8px 0 #0003);
  --r:7px;mask:radial-gradient(circle at 50% 50%,#0000 calc(var(--r) - 2px),#000 calc(var(--r) - 1px)) calc(var(--r)*-1.25) calc(var(--r)*-1.25)/calc(var(--r)*2.5) calc(var(--r)*2.5)}
 .selo{mask:none;border-radius:4px}
 .selo .foto{aspect-ratio:1;position:relative;overflow:hidden;background:#e8405a}
@@ -53,7 +59,7 @@ nav span{background:#fff;color:#17305c;padding:6px 16px;border-radius:99px;font-
 @media(prefers-reduced-motion:no-preference){.fly{animation:f 6s ease-in-out infinite alternate}@keyframes f{from{transform:translate(-8px,6px)}to{transform:translate(10px,-8px)}}}
 </style></head><body>
 <main id="m" tabindex="0" aria-label="Roteiro da viagem"></main>
-<nav><button id="ant" aria-label="Anterior"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 4 7 11l7 7"/></svg></button><span id="n" aria-live="polite"></span><button id="prox" aria-label="Próximo"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m8 4 7 7-7 7"/></svg></button><button id="sair" aria-label="Sair da tela cheia" hidden><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m4 4 12 12M16 4 4 16"/></svg></button></nav>
+<nav><button id="ant" aria-label="Anterior"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 4 7 11l7 7"/></svg></button><span id="n" aria-live="polite"></span><button id="prox" aria-label="Próximo"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m8 4 7 7-7 7"/></svg></button><button id="sair" aria-label="Fechar e voltar à tela inicial"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m4 4 12 12M16 4 4 16"/></svg></button></nav>
 <script>
 {
 /* Para trocar a foto da capa: colocar aqui um data:image/jpeg;base64,... */
@@ -73,7 +79,8 @@ const coracao=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="
 const agua=(y,c,l)=>`<rect y="${y}" width="600" height="${600-y}" fill="${c}"/>`+R(14,i=>`<rect x="${(i*137)%560}" y="${y+18+(i*43)%(570-y)}" width="${50+(i*29)%60}" height="4" rx="2" fill="${l}"/>`);
 
 const arte={
-capa:()=>svg(ceu('#ff9a8b','#ffd9a0')+sol(180,330,95,'#fff1b8')+nuvem(30,90,1)+nuvem(420,330,.8)+R(7,i=>predio(i*95-30,92,95+(i*47)%60,'#f3a183','#d9726b','#ffd9a0'))+eiffel(60,60,1.33,'#17305c','#0e2145')+predio(-20,110,70,'#fff','#2f5fa8','#ff9a8b')+predio(330,140,110,'#ffe9d6','#2f5fa8','#e8405a')+predio(470,150,74,'#fff','#3f74c2','#ff9a8b')),
+capa:()=>svg(ceu('#ff8f7a','#ffd9a0')+R(46,i=>`<rect x="${(i*131)%600}" y="${(i*83)%430}" width="13" height="13" rx="${i%3?2:7}" fill="${['#fff','#e8405a','#ffc93c','#2f5fa8'][i%4]}" transform="rotate(${i*37} ${(i*131)%600} ${(i*83)%430})"/>`)+`<rect y="500" width="600" height="100" fill="#17305c"/><ellipse cx="225" cy="545" rx="190" ry="20" fill="#0e2145"/><rect x="70" y="340" width="310" height="205" rx="8" fill="#e8405a"/><path d="M300 340h72q8 0 8 8v189q0 8-8 8h-72z" fill="#c22c46"/><rect x="52" y="290" width="346" height="62" rx="8" fill="#f2566d"/><path d="M300 290h90q8 0 8 8v46q0 8-8 8h-90z" fill="#d03a53"/><rect x="198" y="290" width="54" height="255" fill="#ffc93c"/><rect x="236" y="290" width="16" height="255" fill="#eba91e"/><path d="M225 290C120 290 70 210 120 190 170 172 215 240 225 290ZM225 290C330 290 380 210 330 190 280 172 235 240 225 290Z" fill="#ffc93c"/><path d="M225 290C165 275 125 225 142 214 165 204 208 245 225 290ZM225 290C285 275 325 225 308 214 285 204 242 245 225 290Z" fill="#d9921a"/><rect x="202" y="264" width="46" height="36" rx="12" fill="#ffdb78"/>`),
+presente:()=>svg(ceu('#ff9a8b','#ffd9a0')+sol(180,330,95,'#fff1b8')+nuvem(30,90,1)+nuvem(420,330,.8)+R(7,i=>predio(i*95-30,92,95+(i*47)%60,'#f3a183','#d9726b','#ffd9a0'))+eiffel(60,60,1.33,'#17305c','#0e2145')+predio(-20,110,70,'#fff','#2f5fa8','#ff9a8b')+predio(330,140,110,'#ffe9d6','#2f5fa8','#e8405a')+predio(470,150,74,'#fff','#3f74c2','#ff9a8b')),
 mapa:()=>{const P=[['Paris',2.35,48.86,-14,-20,'end'],['Genebra',6.14,46.2,-18,6,'end'],['Aosta',7.32,45.74,-6,42,'middle'],['Veneza',12.32,45.44,14,-18,'start'],['Ravena',12.2,44.42,20,6,'start'],['Assis',12.62,43.07,20,4,'start'],['Roma',12.5,41.9,22,14,'start']].map(p=>[p[0],70+(p[1]-1.2)*32,70+(49.6-p[2])*56,...p.slice(3)]);
  return svg(`<rect x="-900" y="-900" width="2400" height="2400" fill="#8fd3e8"/><path d="M-900-900H1500V210H600C560 200 520 215 478 236 440 250 440 268 452 290 462 340 500 380 540 430 560 456 580 470 600 480L1100 700V1500H760L520 600C490 560 440 540 400 505 370 470 350 440 325 400 300 372 280 350 250 352 210 360 190 400 150 402 100 404 60 380 0 390L-900 330Z" fill="#fff4dc"/><path d="M205 262 250 205 275 240 310 190 345 238 380 205 420 250C360 262 330 275 290 290 250 290 230 280 205 262Z" fill="#c4d6e6"/><path d="m236 223 14-18 12 17zM296 210l14-20 13 18zM368 217l12-12 14 15z" fill="#fff"/><path d="${P.map((p,i)=>(i?'L':'M')+p[1]+' '+p[2]).join('')}" fill="none" stroke="#e8405a" stroke-width="7" stroke-linejoin="round" stroke-dasharray="2 13" stroke-linecap="round"/>`+P.map(p=>`<circle cx="${p[1]}" cy="${p[2]}" r="12" fill="#e8405a" stroke="#fff" stroke-width="4"/><text x="${p[1]+p[3]}" y="${p[2]+p[4]}" text-anchor="${p[5]}" font-family="Figtree,sans-serif" font-weight="700" font-size="24" fill="#17305c" stroke="#fff4dc" stroke-width="6" paint-order="stroke">${p[0]}</text>`).join('')).replace('0 0 600 600','30 60 540 480').replace('xMidYMax slice','xMidYMid meet').replace('<svg','<svg style="overflow:visible"')},
 voo:()=>svg(ceu('#3f8fe0','#bfe6fb')+sol(470,130,62,'#ffe27a')+nuvem(40,120,1.1)+nuvem(380,250,1.3)+aviao(110,250,1.4)+nuvem(-30,440,2.2)+nuvem(210,480,2.3)+nuvem(430,430,2)),
@@ -92,7 +99,8 @@ fim:()=>svg(ceu('#e8405a','#ff8f7a')+R(22,i=>coracao((i*173)%590,40+(i*97)%330,.
 const L=a=>`<ul>${a.map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join('')}</ul>`;
 const selo=`<div class="selo"><div class="foto">${FOTO?`<img src="${FOTO}" alt="Marta">`:`<svg viewBox="0 0 200 200" width="100%" height="100%">${coracao(100,96,2.6,'#fff')}<text x="100" y="112" text-anchor="middle" font-family="Yeseva One,Georgia,serif" font-size="38" fill="#e8405a">45</text></svg>`}</div><p>${FOTO?'Marta':'Bodas de Rubi'}</p></div>`;
 const S=[
-['capa','#17305c','#fff','#ffc93c','#17305c',`<h1>Marta e Luiz Carlos na Europa</h1><p>Vocês dois vão ver Paris, os Alpes, Veneza, Assis e Roma. De 12 a 23 de março de 2027.</p><p>Um presente de quem ama vocês, no ano dos 45 anos de casados.</p><button id="ir" class="abrir">Descobrir viagem</button><p class="falta" id="c"></p>`],
+['capa','#17305c','#fff','#ffc93c','#17305c',`<h1>Marta e Luiz Carlos</h1><p>Tem uma surpresa esperando por vocês.</p><button id="ir" class="abrir">Descobrir viagem</button><p id="aviso" role="status"></p>`],
+['presente','#8e2038','#fff','#ffc93c','#17305c',`<h2>Um presente dos seus filhos, noras e netos</h2><ul class="de"><li>Dos filhos<b>Leandro e Leonardo</b></li><li>Das noras<b>Fernanda e Gabi</b></li><li>Dos netos<b>Felipe e Lucca</b></li></ul><p>Pelos 45 anos de casados, vocês dois vão conhecer Paris, os Alpes, Veneza, Assis e Roma! De 12 a 23 de março de 2027.</p><p class="conta" id="c"></p>`],
 ['mapa','#fff','#17305c','#ffc93c','#17305c',`<h2>O caminho de vocês</h2><p>São três países. De avião até Paris, depois de ônibus, com guia que fala português e espanhol, até Roma.</p>${L([['França','4 noites em Paris'],['Suíça','Parada em Genebra, na beira do lago'],['Itália','1 noite em Aosta, 1 em Veneza e 3 em Roma, passando por Ravena e Assis']])}`],
 ['voo','#17305c','#fff','#ffc93c','#17305c',`<p class="data">Sexta, 12 de março</p><h2>Hoje a gente voa!</h2>${L([['15h05, Guarulhos','Voo da Air Europa, com conexão em Madri'],['9h55 de sábado, Paris','Chegada no aeroporto de Orly']])}<p>A noite é no avião. Quando acordarem, já é a Europa.</p><p class="dica">Cheguem a Guarulhos umas três horas antes, com o passaporte na mão.</p>`],
 ['paris','#fff','#17305c','#ffc93c','#17305c',`<p class="data">Sábado, 13, e domingo, 14 de março</p><h2>Bom dia, Paris!</h2><p>Dois dias sem pressa, para descansar do voo e passear no ritmo de vocês.</p>${L([['Subir na Torre Eiffel','Ingresso à parte. Melhor comprar antes para evitar fila.'],['Café com croissant na calçada','E uma volta a pé pelas margens do Sena'],['Domingo no hotel','O circuito começa: os avisos do guia ficam na recepção']])}<p class="dorme">Dormem em Paris</p>`],
@@ -112,32 +120,32 @@ m.innerHTML=S.map(([k,b,t,ac,at,h])=>`<section class="${k}" style="--b:${b};--t:
 const d=new Date(),f=Math.round((Date.UTC(2027,2,12)-Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5),c=document.getElementById('c');
 c.textContent=f>1?`Faltam ${f} dias`:f==1?'É amanhã!':f==0?'É hoje!':f>=-11?'A viagem já começou!':'Que viagem linda!';
 const i=()=>Math.round(m.scrollLeft/m.clientWidth);
-let atual=0;
-const ui=()=>{const k=i();atual=k;document.body.classList.toggle('inicio',k==0);n.textContent=k?`${k} de ${S.length-1}`:'';a.disabled=k==0;p.disabled=k==S.length-1};
+const total=S.length-1,corpo=document.body,raiz=document.documentElement,aviso=document.getElementById('aviso');
+let atual=0,mudando=false,tm;
+const ui=()=>{const k=i();atual=k;n.textContent=`${k+1} de ${total}`;a.disabled=k==0;p.disabled=k==total-1};
 const suave=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
-const ir=k=>m.scrollTo({left:Math.max(0,Math.min(S.length-1,k))*m.clientWidth,behavior:suave});
+const ir=k=>m.scrollTo({left:Math.max(0,Math.min(total-1,k))*m.clientWidth,behavior:suave});
 a.onclick=()=>ir(i()-1);p.onclick=()=>ir(i()+1);
-addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();ir(i()+s)}});
-let mudando=false,tm;
-m.addEventListener('scroll',()=>{if(!mudando)ui()},{passive:true});ui();
-/* Ao mudar o tamanho da tela (tela cheia, girar o celular), continua no mesmo quadro */
-const fixa=k=>{mudando=true;clearTimeout(tm);m.scrollTo({left:k*m.clientWidth,behavior:'instant'});tm=setTimeout(()=>{m.scrollTo({left:k*m.clientWidth,behavior:'instant'});mudando=false;ui()},250)};
+const aberto=()=>corpo.classList.contains('aberto');
+addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s&&aberto()){e.preventDefault();ir(i()+s)}});
+m.addEventListener('scroll',()=>{if(!mudando)ui()},{passive:true});
+/* Ao mudar o tamanho da tela (tela cheia, girar o celular), continua na mesma página */
+const fixa=k=>{mudando=true;clearTimeout(tm);const v=()=>m.scrollTo({left:k*m.clientWidth,behavior:'instant'});v();tm=setTimeout(()=>{v();mudando=false;ui()},250)};
 addEventListener('resize',()=>fixa(atual));
-const sair=document.getElementById('sair'),raiz=document.documentElement;
+/* As páginas só existem com a apresentação aberta. Sair da tela cheia (X, Esc ou voltar do Android) fecha e mostra a tela inicial. */
 const cheia=()=>document.fullscreenElement||document.webkitFullscreenElement;
-/* Voltar do Android: em tela cheia o navegador só sai dela (fullscreenchange); fora dela, volta no histórico (popstate).
-   Os dois levam à tela inicial. O X sai da tela cheia e fica na mesma página. */
-let peloX=false;
-const inicio=()=>{atual=0;fixa(0);if(history.state?.viagem)history.back()};
-addEventListener('popstate',()=>{if(history.state?.viagem)return;if(cheia())sairCheia();else{atual=0;fixa(0)}});
-const sairCheia=()=>(document.exitFullscreen||document.webkitExitFullscreen).call(document);
-for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{sair.hidden=!cheia();if(!cheia()){if(peloX)peloX=false;else inicio()}});
-sair.onclick=()=>{peloX=true;sairCheia()};
+const pedir=raiz.requestFullscreen||raiz.webkitRequestFullscreen;
+const abrir=()=>{aviso.textContent='';if(!history.state?.viagem)history.pushState({viagem:1},'');corpo.classList.add('aberto');atual=0;fixa(0);m.focus({preventScroll:true})};
+const fechar=()=>{if(!aberto())return;corpo.classList.remove('aberto');atual=0;fixa(0);if(history.state?.viagem)history.back()};
+const sair=()=>cheia()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):fechar();
+for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{if(!cheia())fechar()});
+addEventListener('popstate',()=>{if(!history.state?.viagem)sair()});
+document.getElementById('sair').onclick=sair;
 document.getElementById('ir').onclick=async()=>{
- /* No iPhone o Safari não oferece tela cheia: segue para a primeira página do mesmo jeito */
- try{await(raiz.requestFullscreen||raiz.webkitRequestFullscreen)?.call(raiz)}catch{}
- if(!history.state?.viagem)history.pushState({viagem:1},'');
- atual=1;fixa(1);m.focus({preventScroll:true});
+ /* Só onde o navegador não tem tela cheia (Safari do iPhone) abre sem ela; senão o presente não abriria */
+ if(pedir)try{await pedir.call(raiz)}catch{aviso.textContent='Não abriu em tela cheia. Toque no botão de novo.';return}
+ abrir();
 };
+ui();
 }
 </script></body></html>
