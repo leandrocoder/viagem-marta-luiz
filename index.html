@@ -125,11 +125,18 @@ const fixa=k=>{mudando=true;clearTimeout(tm);m.scrollTo({left:k*m.clientWidth,be
 addEventListener('resize',()=>fixa(atual));
 const sair=document.getElementById('sair'),raiz=document.documentElement;
 const cheia=()=>document.fullscreenElement||document.webkitFullscreenElement;
-for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{sair.hidden=!cheia()});
-sair.onclick=()=>(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+/* Voltar do Android: em tela cheia o navegador só sai dela (fullscreenchange); fora dela, volta no histórico (popstate).
+   Os dois levam à tela inicial. O X sai da tela cheia e fica na mesma página. */
+let peloX=false;
+const inicio=()=>{atual=0;fixa(0);if(history.state?.viagem)history.back()};
+addEventListener('popstate',()=>{if(history.state?.viagem)return;if(cheia())sairCheia();else{atual=0;fixa(0)}});
+const sairCheia=()=>(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{sair.hidden=!cheia();if(!cheia()){if(peloX)peloX=false;else inicio()}});
+sair.onclick=()=>{peloX=true;sairCheia()};
 document.getElementById('ir').onclick=async()=>{
  /* No iPhone o Safari não oferece tela cheia: segue para a primeira página do mesmo jeito */
  try{await(raiz.requestFullscreen||raiz.webkitRequestFullscreen)?.call(raiz)}catch{}
+ if(!history.state?.viagem)history.pushState({viagem:1},'');
  atual=1;fixa(1);m.focus({preventScroll:true});
 };
 }
